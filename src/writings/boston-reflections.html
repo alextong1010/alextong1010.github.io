@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>boston - alex's eudaimonia</title>
+    <link rel="icon" type="image/x-icon" href="../../public/favicon.ico">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../pages.css">
+    
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <a href="/" class="logo">
+        <img src="../../public/bongo.gif" alt="Home" class="logo-image">
+    </a>
+    
+    <div class="container">
+        <main class="page-content">
+            <article class="essay-content">
+                <h1 class="page-title">boston</h1>
+                
+                <div class="essay-meta">
+                    <time>October 3, 2025</time>
+                </div>
+                
+                <div id="essay-body" class="essay-body">
+                    <p class="loading">Loading essay...</p>
+                </div>
+            </article>
+            
+            <nav class="page-nav">
+                <a href="../writing.html" class="nav-link">← back to writing</a>
+            </nav>
+        </main>
+    </div>
+
+    <script>
+        async function loadEssay() {
+            try {
+                const response = await fetch('boston-reflections.md');
+                const markdownText = await response.text();
+                
+                // Configure marked with options
+                marked.setOptions({
+                    breaks: true,
+                    gfm: true
+                });
+                
+                // Convert markdown to HTML
+                const htmlContent = marked.parse(markdownText);
+                
+                // Insert the HTML content
+                document.getElementById('essay-body').innerHTML = htmlContent;
+            } catch (error) {
+                console.error('Error loading essay:', error);
+                document.getElementById('essay-body').innerHTML = 
+                    '<p style="color: #cc0000;">Error loading essay content. Please refresh the page.</p>';
+            }
+        }
+
+        // Load essay when page loads
+        document.addEventListener('DOMContentLoaded', loadEssay);
+    </script>
+</body>
+</html>
